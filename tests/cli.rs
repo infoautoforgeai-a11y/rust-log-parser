@@ -1,0 +1,2 @@
+use std::{fs,process::Command};
+#[test] fn summarizes_levels() { let p=std::env::temp_dir().join(format!("logs-{}.txt",std::process::id())); fs::write(&p,"INFO started\nWARN slow\nERROR failed\n").unwrap(); let o=Command::new(env!("CARGO_BIN_EXE_rust-log-parser")).arg(&p).output().unwrap(); let _=fs::remove_file(p); assert!(o.status.success()); let s=String::from_utf8_lossy(&o.stdout); assert!(s.contains("1 errors")); assert!(s.contains("1 warnings")); }
